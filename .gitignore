@@ -1,0 +1,23 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logs
+*.log
+
+# Backend (.NET)
+backend/**/bin/
+backend/**/obj/
+backend/.vs/
+
+# Frontend (Angular)
+frontend/estudiantes-web/node_modules/
+frontend/estudiantes-web/dist/
+frontend/estudiantes-web/.angular/
+frontend/estudiantes-web/coverage/
+
+# Env / local overrides
+*.local
+*.user
+*.suo

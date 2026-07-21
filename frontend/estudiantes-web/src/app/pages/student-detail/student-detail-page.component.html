@@ -1,0 +1,74 @@
+<section class="page-head">
+  <div>
+    <h1>Detalle del estudiante</h1>
+    <p>Información personal, materias inscritas y compañeros por clase.</p>
+  </div>
+  <div class="head-actions">
+    <button mat-stroked-button [routerLink]="backLink">
+      <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+      {{ backLabel }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      *ngIf="student && canEdit"
+      [routerLink]="['/estudiantes', student.id, 'editar']"
+    >
+      <mat-icon fontSet="material-symbols-outlined">edit</mat-icon>
+      Editar
+    </button>
+  </div>
+</section>
+
+<ng-container *ngIf="student as s">
+  <mat-card class="mb-16">
+    <mat-card-content class="profile-grid">
+      <div>
+        <h2>{{ s.nombres }} {{ s.apellidos }}</h2>
+        <p><strong>Documento:</strong> {{ s.documento }}</p>
+        <p><strong>Correo:</strong> {{ s.email }}</p>
+      </div>
+      <div>
+        <p><strong>Programa:</strong> {{ s.programaCredito }}</p>
+        <p>
+          <strong>Fecha de registro:</strong>
+          {{ s.fechaRegistro | date: "short" }}
+        </p>
+        <p *ngIf="s.fechaNacimiento">
+          <strong>Nacimiento:</strong>
+          {{ s.fechaNacimiento | date: "longDate" }}
+        </p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="mb-16">
+    <mat-card-header>
+      <mat-card-title>Materias inscritas</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chips-grid">
+        <mat-chip *ngFor="let m of s.materias">
+          {{ m.materiaNombre }} ({{ m.profesorNombre }})
+        </mat-chip>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Compañeros por materia</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let item of companeros" class="classmate-block">
+        <h3>{{ item.materiaNombre }}</h3>
+        <p *ngIf="!item.companeros.length">
+          No hay compañeros inscritos en esta materia.
+        </p>
+        <ul *ngIf="item.companeros.length">
+          <li *ngFor="let nombre of item.companeros">{{ nombre }}</li>
+        </ul>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

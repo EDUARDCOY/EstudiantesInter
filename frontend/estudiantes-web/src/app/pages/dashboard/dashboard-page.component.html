@@ -1,0 +1,42 @@
+<section class="page-head">
+  <h1>Panel de control</h1>
+  <p>Resumen rápido del sistema académico.</p>
+</section>
+
+<section class="stats-grid">
+  <mat-card>
+    <mat-card-content>
+      <div class="stat-row">
+        <mat-icon fontSet="material-symbols-outlined">school</mat-icon>
+        <div>
+          <h2>{{ totalEstudiantes }}</h2>
+          <p>Estudiantes registrados</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="stat-row">
+        <mat-icon fontSet="material-symbols-outlined">menu_book</mat-icon>
+        <div>
+          <h2>{{ totalMaterias }}</h2>
+          <p>Materias disponibles</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="stat-row">
+        <mat-icon fontSet="material-symbols-outlined">person</mat-icon>
+        <div>
+          <h2>{{ totalProfesores }}</h2>
+          <p>Profesores activos</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

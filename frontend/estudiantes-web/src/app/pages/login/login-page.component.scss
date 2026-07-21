@@ -1,0 +1,20 @@
+.login-wrapper {
+  min-height: calc(100vh - 170px);
+  display: grid;
+  place-items: center;
+}
+
+mat-card {
+  width: min(460px, 100%);
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,0 +1,71 @@
+<div class="app-shell">
+  <mat-toolbar color="primary" class="app-toolbar">
+    <div class="brand">
+      <span class="brand-pill">EA</span>
+      <span>Estudiantes Academico</span>
+    </div>
+
+    <nav>
+      <a
+        *ngIf="!(session$ | async)"
+        mat-button
+        routerLink="/estudiantes/nuevo"
+        routerLinkActive="active-link"
+      >
+        Registro
+      </a>
+
+      <ng-container *ngIf="session$ | async as session">
+        <a
+          mat-button
+          routerLink="/"
+          routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Dashboard
+        </a>
+
+        <a
+          *ngIf="isAdmin(session)"
+          mat-button
+          routerLink="/estudiantes"
+          routerLinkActive="active-link"
+        >
+          Estudiantes
+        </a>
+
+        <a
+          *ngIf="!isAdmin(session)"
+          mat-button
+          [routerLink]="studentProfileLink(session)"
+          routerLinkActive="active-link"
+        >
+          Mi perfil
+        </a>
+
+        <a mat-button routerLink="/materias" routerLinkActive="active-link">
+          Materias
+        </a>
+      </ng-container>
+    </nav>
+
+    <div class="toolbar-actions">
+      <ng-container *ngIf="session$ | async as session; else loginButton">
+        <span class="user-name">{{ session.userName }}</span>
+        <button mat-stroked-button (click)="logout()">Salir</button>
+      </ng-container>
+      <ng-template #loginButton>
+        <a mat-stroked-button routerLink="/login">Iniciar sesion</a>
+      </ng-template>
+    </div>
+  </mat-toolbar>
+
+  <mat-progress-bar
+    *ngIf="isLoading$ | async"
+    mode="indeterminate"
+  ></mat-progress-bar>
+
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

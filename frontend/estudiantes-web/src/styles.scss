@@ -1,0 +1,92 @@
+@use "@angular/material" as mat;
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap");
+
+$primary: mat.define-palette(mat.$deep-orange-palette, 700, 500, 900);
+$accent: mat.define-palette(mat.$amber-palette, 600, 400, 800);
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: mat.define-typography-config(
+        $font-family: "Manrope, Segoe UI, sans-serif",
+        $headline-5: mat.define-typography-level(
+            2rem,
+            2.3rem,
+            700,
+            "Fraunces, Georgia, serif"
+          ),
+      ),
+  )
+);
+
+@include mat.core();
+@include mat.all-component-themes($theme);
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+mat-icon,
+.mat-icon {
+  font-family: "Material Symbols Outlined" !important;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: #2c1d17;
+  background: #fff7f3;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #b3261e;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-mdc-snack-bar-button-color: #ffd9d4;
+  margin-top: 5rem !important;
+  border-radius: 0.9rem !important;
+  box-shadow: 0 14px 30px rgba(97, 25, 20, 0.28);
+  max-width: min(420px, calc(100vw - 2rem));
+}
+
+@media (max-width: 900px) {
+  .snackbar-error {
+    margin-top: 7rem !important;
+  }
+}

@@ -1,0 +1,110 @@
+<section class="page-head">
+  <div>
+    <h1>{{ isEditMode ? "Editar estudiante" : "Nuevo estudiante" }}</h1>
+    <p>Completa la información académica y de inscripción.</p>
+  </div>
+  <button mat-stroked-button routerLink="/estudiantes">
+    <mat-icon>arrow_back</mat-icon>
+    Volver al listado
+  </button>
+</section>
+
+<mat-card>
+  <mat-card-content>
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()">
+      <mat-form-field appearance="outline">
+        <mat-label>Documento</mat-label>
+        <input matInput formControlName="documento" />
+        <mat-error *ngIf="form.controls.documento.hasError('required')"
+          >Campo obligatorio.</mat-error
+        >
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nombres</mat-label>
+        <input matInput formControlName="nombres" />
+        <mat-error *ngIf="form.controls.nombres.hasError('required')"
+          >Campo obligatorio.</mat-error
+        >
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos" />
+        <mat-error *ngIf="form.controls.apellidos.hasError('required')"
+          >Campo obligatorio.</mat-error
+        >
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email" />
+        <mat-error *ngIf="form.controls.email.hasError('required')"
+          >Campo obligatorio.</mat-error
+        >
+        <mat-error *ngIf="form.controls.email.hasError('email')"
+          >Correo no válido.</mat-error
+        >
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de nacimiento</mat-label>
+        <input
+          matInput
+          [matDatepicker]="birthDatePicker"
+          formControlName="fechaNacimiento"
+        />
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="birthDatePicker"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #birthDatePicker></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Programa de créditos</mat-label>
+        <mat-select formControlName="programaCreditoId">
+          <mat-option [value]="0" disabled>Seleccione una opción</mat-option>
+          <mat-option *ngFor="let item of programas" [value]="item.id"
+            >{{ item.nombre }} ({{
+              item.creditosRequeridos
+            }}
+            créditos)</mat-option
+          >
+        </mat-select>
+        <mat-error *ngIf="form.controls.programaCreditoId.invalid"
+          >Seleccione un programa válido.</mat-error
+        >
+      </mat-form-field>
+
+      <mat-form-field class="subject-field" appearance="outline">
+        <mat-label>Materias (máximo 3)</mat-label>
+        <mat-select
+          multiple
+          formControlName="materiaIds"
+          (selectionChange)="onMateriaSelectionChange($event.value)"
+        >
+          <mat-option *ngFor="let item of materias" [value]="item.id">
+            {{ item.nombre }} - {{ item.profesorNombre }}
+          </mat-option>
+        </mat-select>
+        <mat-hint>Cada materia equivale a 3 créditos.</mat-hint>
+        <mat-error *ngIf="form.controls.materiaIds.hasError('required')">
+          Debe seleccionar al menos una materia.
+        </mat-error>
+        <mat-error *ngIf="form.controls.materiaIds.hasError('maxMaterias')">
+          Solo puede seleccionar máximo 3 materias.
+        </mat-error>
+        <mat-error *ngIf="form.controls.materiaIds.hasError('sameProfesor')">
+          No puede seleccionar dos materias dictadas por el mismo profesor.
+        </mat-error>
+      </mat-form-field>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit">
+          {{ isEditMode ? "Actualizar" : "Guardar" }} estudiante
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
